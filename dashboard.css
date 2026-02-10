@@ -1,0 +1,232 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  background-color: #e8f5e9;
+}
+.navbar {
+  height: 70px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  animation: slideDown 0.8s ease;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.logo-icon:hover {
+  transform: rotate(-10deg) scale(1.1);
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 600;
+  color: #16a34a;
+}
+
+/* NAV LINKS */
+.nav-center {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+}
+
+.nav-center li {
+  font-size: 15px;
+  color: #444;
+  cursor: pointer;
+  position: relative;
+}
+
+.nav-center li::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #22c55e;
+  bottom: -6px;
+  left: 0;
+  transition: width 0.3s ease;
+}
+
+.nav-center li:hover::after {
+  width: 100%;
+}
+
+.nav-center .active {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 12px;
+}
+
+/* NAV RIGHT */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.login {
+  text-decoration: none;
+  color: #444;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.login:hover {
+  color: #16a34a;
+}
+
+.signup {
+  text-decoration: none;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.signup:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(34,197,94,0.4);
+}
+/* Full page container */
+.full-page-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+table {
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background-color: #2e7d32;
+  color: white;
+}
+
+/* Main heading */
+.full-page-container h1 {
+  color: #2e7d32;
+  margin-bottom: 20px;
+  font-size: 2.5em;
+}
+
+/* Tracker container - split input and summary */
+.tracker-container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1200px;
+  background: #a5d6a7;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  padding: 20px;
+  gap: 30px;
+}
+
+/* Input section */
+.input-section {
+  flex: 1 1 350px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Summary section */
+.summary-section {
+  flex: 1 1 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Labels */
+label {
+  font-weight: bold;
+  color: #1b5e20;
+  margin-top: 10px;
+}
+
+/* Inputs and select */
+input, select {
+  padding: 12px;
+  margin: 5px 0;
+  border-radius: 5px;
+  border: 1px solid #1b5e20;
+  font-size: 1em;
+}
+
+/* Button */
+button {
+  margin-top: 15px;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: #2e7d32;
+  color: white;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #1b5e20;
+}
+
+/* Summary headings */
+.summary-section h2 {
+  color: #1b5e20;
+  margin-bottom: 15px;
+}
+
+/* Summary text */
+.summary-section p {
+  color: #1b5e20;
+  font-size: 1.1em;
+  margin: 5px 0;
+}
+
+/* Canvas chart */
+canvas {
+  margin-top: 20px;
+  max-width: 100%;
+}

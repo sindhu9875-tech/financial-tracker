@@ -1,0 +1,367 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  color: #000000;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* =========================
+   PAGE ANIMATION
+========================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+  width: 100%;
+  padding: 20px 32px;
+  background: #2e7d32;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+header button {
+  background: #ffffff;
+  color: #2e7d32;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+header button:hover {
+  transform: rotate(-2deg) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 30px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+.section {
+  margin-bottom: 50px;
+  animation: slideUp 0.6s ease-in-out;
+  transition: transform 0.3s ease;
+}
+
+.section:hover {
+  transform: translateY(-4px);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section h2 {
+  font-size: 20px;
+  margin-bottom: 18px;
+  color: #111827;
+}
+
+/* =========================
+   GRID & INPUTS
+========================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+input {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #4cb45a;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:hover {
+  border-color: #90f163;
+}
+
+input:focus {
+  border-color: #87f042;
+  box-shadow: 0 0 0 3px rgba(35, 165, 41, 0.2);
+}
+.navbar {
+  height: 70px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  animation: slideDown 0.8s ease;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.logo-icon:hover {
+  transform: rotate(-10deg) scale(1.1);
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 600;
+  color: #16a34a;
+}
+
+/* NAV LINKS */
+.nav-center {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+}
+
+.nav-center li {
+  font-size: 15px;
+  color: #444;
+  cursor: pointer;
+  position: relative;
+}
+
+.nav-center li::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #22c55e;
+  bottom: -6px;
+  left: 0;
+  transition: width 0.3s ease;
+}
+
+.nav-center li:hover::after {
+  width: 100%;
+}
+
+.nav-center .active {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 12px;
+}
+
+/* NAV RIGHT */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.login {
+  text-decoration: none;
+  color: #444;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.login:hover {
+  color: #16a34a;
+}
+
+.signup {
+  text-decoration: none;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.signup:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(34,197,94,0.4);
+}
+/* =========================
+   BUTTONS
+========================= */
+.primary,
+.secondary {
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.primary {
+  background:  #2e7d32;
+  color: #ffffff;
+  padding: 14px 26px;
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(67, 247, 112, 0.35);
+}
+
+.primary:active {
+  transform: scale(0.96);
+}
+
+.secondary {
+  background:  #2e7d32;
+  color: #ffffff;
+  padding: 12px 22px;
+}
+
+.secondary:hover {
+  background: #9cf781;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   RESULTS
+========================= */
+.results {
+  margin-top: 20px;
+  animation: fadeResults 0.5s ease-in-out;
+}
+
+@keyframes fadeResults {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.results p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+/* =========================
+   CHART
+========================= */
+canvas {
+  max-width: 420px;
+  margin-top: 20px;
+  animation: scaleIn 0.6s ease-in-out;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================
+   COMPARISON & REMINDER TEXT
+========================= */
+#compareResult,
+#reminderMsg {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  width: 100%;
+  text-align: center;
+  padding: 18px;
+  background: #e0e7ff;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+footer:hover {
+  background: #c7d2fe;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 18px;
+  }
+
+  main {
+    padding: 25px 18px;
+  }
+
+  .section h2 {
+    font-size: 18px;
+  }
+}

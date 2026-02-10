@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insights | Smart Expense Tracker</title>
+<style>
+  *{ box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; }
+  body{ margin:0; background:#f6fff9; color:#1b4332; }
+  nav{ background:#1dbf73; padding:15px 30px; color:white; font-size:20px; font-weight:bold; }
+  .container{ max-width:1100px; margin:auto; padding:30px; }
+  .summary{ text-align:center; font-size:26px; font-weight:bold; margin-bottom:30px; }
+  .toggle{ text-align:center; margin-bottom:30px; }
+  .toggle button{ padding:10px 20px; margin:0 5px; border:none; border-radius:20px; background:#d8f3dc; cursor:pointer; font-weight:bold; }
+  .toggle button.active{ background:#1dbf73; color:white; }
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+  .bar-box, .pie-box{ background:white; padding:20px; border-radius:15px; box-shadow:0 10px 20px rgba(0,0,0,0.05); }
+  .bar-bg{ background:#e9f5ee; height:20px; border-radius:20px; overflow:hidden; margin-top:10px; }
+  .bar-fill{ height:100%; width:0%; background:#1dbf73; transition:0.6s; }
+  .warning{ margin-top:15px; color:#d00000; font-weight:bold; }
+  .pie-box{ display:flex; align-items:center; gap:20px; }
+  .pie{ width:180px; height:180px; border-radius:50%; background:conic-gradient(#1dbf73 0% 25%,#4caf50 25% 50%,#81c784 50% 75%,#c8e6c9 75% 100%); transition:0.7s; }
+  .action{ margin-top:30px; background:white; padding:25px; border-radius:20px; box-shadow:0 10px 20px rgba(0,0,0,0.05); display:flex; align-items:center; gap:20px; animation:slideUp 0.7s ease; }
+  .action img{ width:90px; }
+  .action button{ margin-top:10px; padding:10px 18px; border:none; border-radius:20px; background:#1dbf73; color:white; cursor:pointer; font-weight:bold; }
+  .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:40px; }
+  .card{ background:white; padding:20px; border-radius:15px; box-shadow:0 10px 20px rgba(0,0,0,0.05); }
+  .card h3{ color:#1dbf73; }
+  @keyframes slideUp{ from{transform:translateY(40px);opacity:0;} to{transform:translateY(0);opacity:1;} }
+  @media(max-width:900px){ .grid{grid-template-columns:1fr;} .cards{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<nav>Smart Expense Tracker – Insights</nav>
+
+<div class="container">
+
+  <div class="summary" id="summaryText">Loading...</div>
+
+  <div class="toggle">
+    <button class="active" onclick="changeView('monthly',event)">Monthly</button>
+    <button onclick="changeView('weekly',event)">Weekly</button>
+    <button onclick="changeView('yearly',event)">Yearly</button>
+  </div>
+
+  <div class="grid">
+    <div class="bar-box">
+      <h3>Main Expense</h3>
+      <p id="mainExpense"></p>
+      <div class="bar-bg"><div class="bar-fill" id="expenseBar"></div></div>
+      <div class="warning" id="warningText"></div>
+    </div>
+
+    <div class="pie-box">
+      <div class="pie" id="pieChart"></div>
+      <div id="pieLabels"></div>
+    </div>
+  </div>
+
+  <div class="action">
+    <img id="actionImg" src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png">
+    <div>
+      <h3>One Action for this Month</h3>
+      <p id="actionText"></p>
+      <button>Apply Action</button>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>🛒 Grocery Card</h3>
+      <p>Use only for groceries</p>
+      <p>Helps control food spending</p>
+    </div>
+
+    <div class="card">
+      <h3>🛍 Shopping Card</h3>
+      <p>Only for shopping</p>
+      <p>Avoid impulse buying</p>
+    </div>
+
+    <div class="card">
+      <h3>🎬 Entertainment Card</h3>
+      <p>Movies & fun only</p>
+      <p>Monthly limit based</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ====== INSIGHTS LOGIC ======
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+function getExpensesByTimeframe(timeframe){
+    const now = new Date();
+    let filtered = [];
+
+    if(timeframe==="weekly"){
+        const startOfWeek = new Date();
+        startOfWeek.setDate(now.getDate() - now.getDay());
+        filtered = expenses.filter(e => new Date(e.date) >= startOfWeek);
+    }
+    else if(timeframe==="monthly"){
+        const month = now.getMonth();
+        const year = now.getFullYear();
+        filtered = expenses.filter(e => {
+            const d = new Date(e.date);
+            return d.getMonth()===month && d.getFullYear()===year;
+        });
+    }
+    else if(timeframe==="yearly"){
+        const year = now.getFullYear();
+        filtered = expenses.filter(e => new Date(e.date).getFullYear()===year);
+    }
+
+    return filtered;
+}
+
+function getCategoryTotals(filteredExpenses){
+    const totals = {};
+    filteredExpenses.forEach(e => totals[e.category] = (totals[e.category]||0)+e.amount);
+    return totals;
+}
+
+function getMainCategory(totals){
+    let max=0, mainCat="";
+    for(let cat in totals) if(totals[cat]>max){max=totals[cat]; mainCat=cat;}
+    return {mainCat,max};
+}
+
+function getColor(cat){
+    const colors = {Food:"1dbf73",Shopping:"4caf50",Entertainment:"81c784",Groceries:"fbc02d",Bills:"ff7043",Others:"c8e6c9"};
+    return colors[cat]||"cccccc";
+}
+
+function changeView(type,event){
+    const summary=document.getElementById("summaryText");
+    const main=document.getElementById("mainExpense");
+    const warn=document.getElementById("warningText");
+    const bar=document.getElementById("expenseBar");
+    const action=document.getElementById("actionText");
+    const img=document.getElementById("actionImg");
+    const pie=document.getElementById("pieChart");
+    const pieLabels=document.getElementById("pieLabels");
+
+    const filtered = getExpensesByTimeframe(type);
+    const totals = getCategoryTotals(filtered);
+    const {mainCat,max} = getMainCategory(totals);
+
+    main.innerText = `${mainCat} – ₹${max}`;
+    summary.innerText = `Your main expense ${type}: ${mainCat}`;
+    warn.innerText = `⚠ Be careful with your ${mainCat} spending`;
+    bar.style.width = Math.min(90,(max/10000)*100) + "%";
+    action.innerText = `Try to control ${mainCat} spending`;
+    img.src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png";
+
+    // Pie chart
+    const categories = Object.keys(totals);
+    const totalAmount = Object.values(totals).reduce((a,b)=>a+b,0);
+    let start=0, gradient="";
+    pieLabels.innerHTML="";
+    categories.forEach((cat,i)=>{
+        const perc = (totals[cat]/totalAmount)*100;
+        gradient += `#${getColor(cat)} ${start}% ${start+perc}%`;
+        if(i<categories.length-1) gradient+=",";
+        start+=perc;
+        pieLabels.innerHTML+=`<p>${cat} – ₹${totals[cat]}</p>`;
+    });
+    pie.style.background = `conic-gradient(${gradient})`;
+
+    document.querySelectorAll(".toggle button").forEach(b=>b.classList.remove("active"));
+    event.target.classList.add("active");
+}
+
+// init
+changeView("monthly",{target:document.querySelector(".toggle button.active")});
+</script>
+
+</body>
+</html>
